@@ -3,6 +3,7 @@ import { Toaster } from 'sonner';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ProtectedRoute } from './components/ProtectedRoute';
+import { SplashScreen } from './components/SplashScreen';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { Cart } from './pages/Cart';
@@ -38,6 +39,7 @@ export function App() {
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
+          <SplashScreen />
           <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
             <div className="print:hidden">
               <Navbar />
