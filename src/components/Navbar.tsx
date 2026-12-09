@@ -74,17 +74,17 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-4">
+        <div className="flex h-16 items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2.5 text-slate-900"
+            className="flex min-w-0 shrink-0 items-center gap-2 text-slate-900 sm:gap-2.5"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-sm">
               <Armchair className="h-5 w-5" />
             </div>
-            <div className="leading-tight">
-              <span className="block text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+            <div className="min-w-0 leading-tight">
+              <span className="block truncate text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
                 Batam<span className="text-emerald-700">Seken</span>
               </span>
               <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
@@ -111,11 +111,11 @@ export function Navbar() {
           </form>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <Link
               to="/"
               aria-label="Beranda"
-              className={`inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold transition sm:h-10 sm:px-3 ${
                 location.pathname === '/'
                   ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
                   : 'border border-slate-200 bg-white text-slate-700 hover:border-emerald-700 hover:bg-emerald-50/50 hover:text-emerald-700'
@@ -129,7 +129,7 @@ export function Navbar() {
               <Link
                 to="/admin"
                 aria-label="Dashboard Admin"
-                className="flex h-10 items-center gap-1.5 rounded-xl bg-amber-50 px-2.5 text-xs font-semibold text-amber-700 ring-1 ring-amber-200 transition hover:bg-amber-100 md:hidden"
+                className="flex h-9 items-center gap-1.5 rounded-xl bg-amber-50 px-2.5 text-xs font-semibold text-amber-700 ring-1 ring-amber-200 transition hover:bg-amber-100 md:hidden"
               >
                 <LayoutDashboard className="h-4 w-4" />
                 <span>Admin</span>
@@ -140,9 +140,9 @@ export function Navbar() {
               <Link
                 to="/keranjang"
                 aria-label="Keranjang Belanja"
-                className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-emerald-700 hover:text-emerald-700"
+                className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-emerald-700 hover:text-emerald-700 sm:h-10 sm:w-10"
               >
-                <ShoppingCart className="h-5 w-5" />
+                <ShoppingCart className="h-4 w-4 sm:h-5 sm:w-5" />
                 {totalItems > 0 && (
                   <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-emerald-700 px-1 text-[11px] font-bold text-white shadow-sm">
                     {totalItems > 99 ? '99+' : totalItems}
@@ -257,7 +257,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle Menu"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 md:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-700 sm:h-10 sm:w-10 md:hidden"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -332,21 +332,35 @@ export function Navbar() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-2.5">
               <Link
-                to="/login"
+                to="/"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-semibold text-slate-700"
+                className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+                  location.pathname === '/'
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : 'text-slate-700 hover:bg-slate-50'
+                }`}
               >
-                Masuk
+                <Home className="h-4 w-4 text-emerald-700" />
+                Beranda
               </Link>
-              <Link
-                to="/register"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-xl bg-emerald-700 py-2.5 text-center text-sm font-semibold text-white"
-              >
-                Daftar
-              </Link>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  to="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-semibold text-slate-700"
+                >
+                  Masuk
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-xl bg-emerald-700 py-2.5 text-center text-sm font-semibold text-white"
+                >
+                  Daftar
+                </Link>
+              </div>
             </div>
           )}
         </div>

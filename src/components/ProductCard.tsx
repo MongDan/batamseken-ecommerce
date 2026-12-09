@@ -44,37 +44,39 @@ export function ProductCard({ product }: ProductCardProps) {
         )}
 
         {/* Category Badge */}
-        <span className="absolute left-2.5 top-2.5 rounded-lg bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 shadow-sm backdrop-blur-sm">
+        <span className="absolute left-2 top-2 max-w-[65%] truncate rounded-lg bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 shadow-sm backdrop-blur-sm sm:left-2.5 sm:top-2.5 sm:px-2.5 sm:py-1 sm:text-[11px]">
           {product.category}
         </span>
 
         {/* Out of Stock Badge */}
         {isOutOfStock && (
-          <span className="absolute right-2.5 top-2.5 rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-sm">
+          <span className="absolute right-2 top-2 rounded-lg bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-sm sm:right-2.5 sm:top-2.5 sm:px-2.5 sm:py-1 sm:text-[11px]">
             Stok Habis
           </span>
         )}
       </div>
 
       {/* Info */}
-      <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
+      <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
         <div className="space-y-1.5">
           {product.condition_note && (
-            <span className="inline-block rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
+            <span className="inline-block max-w-full truncate rounded-md bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700 sm:text-[11px]">
               {product.condition_note}
             </span>
           )}
-          <h3 className="line-clamp-2 text-sm font-bold leading-snug text-slate-900 group-hover:text-emerald-700 sm:text-base">
+          <h3 className="line-clamp-2 text-xs font-bold leading-snug text-slate-900 group-hover:text-emerald-700 min-[400px]:text-sm sm:text-base">
             {product.name}
           </h3>
         </div>
 
-        <div className="mt-3 space-y-1 border-t border-slate-100 pt-2.5">
-          <p className="text-[11px] font-medium text-slate-500">Mulai dari</p>
-          <p className="text-base font-extrabold text-emerald-700 sm:text-lg">
+        <div className="mt-2.5 space-y-1 border-t border-slate-100 pt-2 sm:mt-3 sm:pt-2.5">
+          <p className="text-[10px] font-medium text-slate-500 sm:text-[11px]">
+            Mulai dari
+          </p>
+          <p className="text-sm font-extrabold text-emerald-700 min-[400px]:text-base sm:text-lg">
             {minPrice > 0 ? formatRupiah(minPrice) : 'Hubungi Admin'}
           </p>
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500 sm:text-xs">
             <span>
               {variants.length} {variants.length === 1 ? 'varian' : 'varian'}
             </span>

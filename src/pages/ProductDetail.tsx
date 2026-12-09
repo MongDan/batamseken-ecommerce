@@ -199,18 +199,18 @@ export function ProductDetail() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Back / Breadcrumb */}
-      <div className="mb-6 flex items-center gap-2 text-sm text-slate-500">
+      <div className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 sm:mb-6 sm:text-sm">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:underline"
+          className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-emerald-700 hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           Kembali ke Beranda
         </Link>
-        <span>/</span>
-        <span>{product.category}</span>
-        <span>/</span>
-        <span className="truncate font-medium text-slate-800">
+        <span aria-hidden="true">/</span>
+        <span className="shrink-0">{product.category}</span>
+        <span aria-hidden="true">/</span>
+        <span className="min-w-0 truncate font-medium text-slate-800">
           {product.name}
         </span>
       </div>
@@ -265,7 +265,7 @@ export function ProductDetail() {
 
         {/* Right: Info & Variant Selector */}
         <div className="space-y-6 lg:col-span-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
                 {product.category}
@@ -327,13 +327,13 @@ export function ProductDetail() {
                         key={variant.id}
                         type="button"
                         onClick={() => handleSelectVariant(variant)}
-                        className={`flex items-center justify-between rounded-xl border p-3 text-left transition ${
+                        className={`flex items-center justify-between gap-2 rounded-xl border p-3 text-left transition ${
                           isSelected
                             ? 'border-emerald-700 bg-emerald-50/70 ring-2 ring-emerald-700/15'
                             : 'border-slate-200 bg-white hover:border-emerald-300'
                         } ${variantOut ? 'opacity-65' : ''}`}
                       >
-                        <div>
+                        <div className="min-w-0">
                           <p className="text-sm font-bold text-slate-900">
                             {formatVariantLabel(variant)}
                           </p>
@@ -341,7 +341,7 @@ export function ProductDetail() {
                             {variantOut ? 'Stok habis' : `Sisa ${variant.stock} unit`}
                           </p>
                         </div>
-                        <span className="text-sm font-bold text-emerald-700">
+                        <span className="shrink-0 text-sm font-bold text-emerald-700">
                           {formatRupiah(variant.price)}
                         </span>
                       </button>
@@ -464,11 +464,11 @@ export function ProductDetail() {
           </div>
 
           {/* Specifications & Description */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="text-base font-bold text-slate-900">
               Spesifikasi &amp; Deskripsi
             </h2>
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 border-b border-slate-100 pb-4 text-sm">
+            <dl className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2.5 border-b border-slate-100 pb-4 text-sm min-[380px]:grid-cols-2">
               <div>
                 <dt className="text-xs text-slate-500">Ukuran</dt>
                 <dd className="font-semibold text-slate-900">

@@ -112,31 +112,31 @@ function OrdersSkeleton() {
       {Array.from({ length: 3 }).map((_, idx) => (
         <div
           key={idx}
-          className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+          className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
         >
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
             <div className="flex items-center gap-3">
-              <div className="h-4 w-36 animate-pulse rounded bg-slate-200" />
-              <div className="h-4 w-24 animate-pulse rounded bg-slate-100" />
+              <div className="h-4 w-32 animate-pulse rounded bg-slate-200 sm:w-36" />
+              <div className="h-4 w-20 animate-pulse rounded bg-slate-100 sm:w-24" />
             </div>
             <div className="h-6 w-24 animate-pulse rounded-full bg-slate-200" />
           </div>
 
-          <div className="flex items-center gap-4 py-4">
+          <div className="flex items-center gap-3.5 py-4 sm:gap-4">
             <div className="h-16 w-16 shrink-0 animate-pulse rounded-xl bg-slate-200 sm:h-20 sm:w-20" />
-            <div className="flex-1 space-y-2">
+            <div className="min-w-0 flex-1 space-y-2">
               <div className="h-4 w-2/3 animate-pulse rounded bg-slate-200" />
               <div className="h-3.5 w-1/3 animate-pulse rounded bg-slate-100" />
               <div className="h-3.5 w-1/4 animate-pulse rounded bg-slate-100" />
             </div>
-            <div className="h-5 w-24 animate-pulse rounded bg-slate-200" />
+            <div className="hidden h-5 w-24 animate-pulse rounded bg-slate-200 sm:block" />
           </div>
 
-          <div className="flex items-center justify-between border-t border-slate-100 pt-3.5">
-            <div className="h-5 w-36 animate-pulse rounded bg-slate-200" />
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+            <div className="h-5 w-32 animate-pulse rounded bg-slate-200 sm:w-36" />
             <div className="flex gap-2">
-              <div className="h-9 w-28 animate-pulse rounded-xl bg-slate-200" />
-              <div className="h-9 w-28 animate-pulse rounded-xl bg-slate-200" />
+              <div className="h-9 w-24 animate-pulse rounded-xl bg-slate-200 sm:w-28" />
+              <div className="h-9 w-24 animate-pulse rounded-xl bg-slate-200 sm:w-28" />
             </div>
           </div>
         </div>
@@ -396,7 +396,7 @@ export function MyOrders() {
       </div>
 
       {/* Status Filter Tabs */}
-      <div className="mb-6 flex gap-2 overflow-x-auto border-b border-slate-200 pb-3">
+      <div className="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto border-b border-slate-200 px-4 pb-3 sm:mx-0 sm:px-0">
         {FILTER_TABS.map((tab) => {
           const active = activeTab === tab.value;
           const count = tabCounts[tab.value];
@@ -491,7 +491,7 @@ export function MyOrders() {
                 className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-slate-300"
               >
                 {/* Bagian Atas: Nomor Invoice, Tanggal & Status */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-5 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-3 sm:px-5 sm:py-3.5">
                   <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                     <div className="flex items-center gap-1.5 font-extrabold text-slate-900">
                       <ShoppingBag className="h-4 w-4 text-emerald-700" />
@@ -517,7 +517,7 @@ export function MyOrders() {
                 </div>
 
                 {/* Bagian Tengah: Produk Utama + Thumbnail + "+N produk lainnya" */}
-                <div className="px-5 py-4">
+                <div className="px-4 py-3.5 sm:px-5 sm:py-4">
                   {firstItem ? (
                     <div className="flex items-start gap-3.5 sm:gap-4">
                       <OrderItemThumbnail
@@ -586,7 +586,7 @@ export function MyOrders() {
                 </div>
 
                 {/* Bagian Bawah: Total Belanja & Tombol Aksi */}
-                <div className="flex flex-col gap-3 border-t border-slate-100 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-t border-slate-100 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                   <div>
                     <span className="block text-xs text-slate-500">
                       Total Belanja ({orderItems.reduce((s, i) => s + i.qty, 0)}{' '}
@@ -601,7 +601,7 @@ export function MyOrders() {
                     <button
                       type="button"
                       onClick={() => setDetailOrder(order)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:border-emerald-700 hover:text-emerald-700"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:border-emerald-700 hover:text-emerald-700 sm:flex-initial"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       Detail Pesanan
@@ -613,7 +613,7 @@ export function MyOrders() {
                           type="button"
                           disabled={isCancelling}
                           onClick={() => setConfirmCancelOrder(order)}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50"
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50 sm:flex-initial"
                         >
                           <XCircle className="h-3.5 w-3.5" />
                           Batalkan
@@ -622,7 +622,7 @@ export function MyOrders() {
                         <button
                           type="button"
                           onClick={() => setPaymentOrder(order)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800 sm:w-auto"
                         >
                           <CreditCard className="h-3.5 w-3.5" />
                           Bayar Sekarang
@@ -635,7 +635,7 @@ export function MyOrders() {
                         type="button"
                         disabled={isCompleting}
                         onClick={() => setConfirmReceiveOrder(order)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-60"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-60 sm:flex-initial"
                       >
                         {isCompleting ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -652,7 +652,7 @@ export function MyOrders() {
                         type="button"
                         disabled={isBuyingAgain}
                         onClick={() => void handleBuyAgain(order)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-60"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-60 sm:flex-initial"
                       >
                         {isBuyingAgain ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -673,12 +673,12 @@ export function MyOrders() {
       {/* Detail Pesanan Modal */}
       {detailOrder && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-[1px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 backdrop-blur-[1px] sm:p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-xl">
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
+          <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-xl">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3.5 sm:px-6 sm:py-4">
               <div>
                 <h2 className="text-base font-extrabold text-slate-900">
                   Detail Pesanan
@@ -697,7 +697,7 @@ export function MyOrders() {
               </button>
             </div>
 
-            <div className="space-y-5 p-6">
+            <div className="space-y-5 p-4 sm:p-6">
               {/* Status & Payment */}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 p-4">
                 <div>
@@ -709,7 +709,7 @@ export function MyOrders() {
                       detailOrder.status}
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <p className="text-xs font-medium text-slate-500">
                     Metode Pembayaran
                   </p>
@@ -750,32 +750,34 @@ export function MyOrders() {
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Daftar Produk ({(detailOrder.order_items ?? []).length})
                 </p>
-                <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 px-4">
+                <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 px-3 sm:px-4">
                   {(detailOrder.order_items ?? []).map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center gap-3 py-3 text-sm"
+                      className="flex items-start gap-3 py-3 text-sm sm:items-center"
                     >
                       <OrderItemThumbnail
                         imageUrl={item.product_variants?.image_url}
                         alt={item.product_name_snapshot}
                       />
-                      <div className="min-w-0 flex-1">
-                        <p className="font-bold text-slate-900">
-                          {item.product_name_snapshot}
-                        </p>
-                        {item.variant_snapshot && (
-                          <p className="text-xs text-slate-500">
-                            {item.variant_snapshot}
+                      <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="min-w-0">
+                          <p className="font-bold text-slate-900">
+                            {item.product_name_snapshot}
                           </p>
-                        )}
-                        <p className="mt-0.5 text-xs text-slate-600">
-                          {item.qty} &times; {formatRupiah(item.price)}
-                        </p>
+                          {item.variant_snapshot && (
+                            <p className="text-xs text-slate-500">
+                              {item.variant_snapshot}
+                            </p>
+                          )}
+                          <p className="mt-0.5 text-xs text-slate-600">
+                            {item.qty} &times; {formatRupiah(item.price)}
+                          </p>
+                        </div>
+                        <span className="shrink-0 font-bold text-slate-900">
+                          {formatRupiah(item.price * item.qty)}
+                        </span>
                       </div>
-                      <span className="shrink-0 font-bold text-slate-900">
-                        {formatRupiah(item.price * item.qty)}
-                      </span>
                     </div>
                   ))}
                 </div>

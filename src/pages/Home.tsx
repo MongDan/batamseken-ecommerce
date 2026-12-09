@@ -135,13 +135,13 @@ export function Home() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 px-6 py-10 text-white shadow-sm sm:px-10 sm:py-14">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 px-5 py-8 text-white shadow-sm sm:rounded-3xl sm:px-10 sm:py-14">
         <div className="relative z-10 max-w-2xl space-y-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-50 backdrop-blur-sm">
-            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-            Toko Furniture Baru Terlengkap di Pangkalan Kerinci
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-emerald-50 backdrop-blur-sm sm:text-xs">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+            <span>Toko Furniture Baru Terlengkap di Pangkalan Kerinci</span>
           </span>
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             Furniture Baru &amp; Berkualitas untuk Hunian Modern
@@ -152,14 +152,14 @@ export function Home() {
             wilayah Pangkalan Kerinci, Kab. Pelalawan, Riau.
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-col items-start gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="#katalog"
               className="rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-emerald-800 shadow-sm transition hover:bg-emerald-50"
             >
               Jelajahi Katalog
             </a>
-            <div className="flex items-center gap-4 text-xs font-medium text-emerald-100 sm:text-sm">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-emerald-100 sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <Truck className="h-4 w-4 text-amber-300" />
                 Gratis Ongkir Pangkalan Kerinci
@@ -178,10 +178,10 @@ export function Home() {
       </section>
 
       {/* Filter & Sort Bar */}
-      <section id="katalog" className="mt-8 space-y-4">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <section id="katalog" className="mt-7 space-y-4 sm:mt-8">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
           {/* Category Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
             {CATEGORIES.map((category) => {
               const active = selectedCategory === category;
               return (
@@ -245,7 +245,7 @@ export function Home() {
       {/* Catalog Grid */}
       <section className="mt-6">
         {loading ? (
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
             {Array.from({ length: 8 }).map((_, index) => (
               <div
                 key={index}
@@ -301,7 +301,7 @@ export function Home() {
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 min-[360px]:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

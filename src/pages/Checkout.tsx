@@ -304,7 +304,7 @@ export function Checkout() {
         {/* Left Column: Form */}
         <div className="space-y-6 lg:col-span-7">
           {/* Recipient & Address */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="text-lg font-extrabold text-slate-900">
               1. Informasi Penerima &amp; Alamat
             </h2>
@@ -389,7 +389,7 @@ export function Checkout() {
           </section>
 
           {/* Shipping Method */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="text-lg font-extrabold text-slate-900">
               2. Metode Pengiriman
             </h2>
@@ -402,7 +402,7 @@ export function Checkout() {
                     key={option.value}
                     type="button"
                     onClick={() => setShippingMethod(option.value)}
-                    className={`flex w-full items-start gap-3.5 rounded-xl border p-4 text-left transition ${
+                    className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition sm:gap-3.5 sm:p-4 ${
                       active
                         ? 'border-emerald-700 bg-emerald-50/70 ring-2 ring-emerald-700/15'
                         : 'border-slate-200 bg-white hover:border-emerald-300'
@@ -417,7 +417,7 @@ export function Checkout() {
                     >
                       <Icon className="h-4 w-4" />
                     </div>
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold text-slate-900">
                         {option.label}
                       </p>
@@ -435,7 +435,7 @@ export function Checkout() {
           </section>
 
           {/* Payment Method */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="text-lg font-extrabold text-slate-900">
               3. Metode Pembayaran
             </h2>
@@ -495,7 +495,7 @@ export function Checkout() {
 
         {/* Right Column: Sticky Order Summary */}
         <div className="lg:col-span-5">
-          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="text-lg font-extrabold text-slate-900">
               Ringkasan Pesanan
             </h2>

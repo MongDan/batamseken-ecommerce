@@ -36,13 +36,13 @@ export function InvoiceModal({
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 print:static print:bg-white print:p-0">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-2.5 sm:p-4 print:static print:bg-white print:p-0">
       <div
         id="printable-invoice"
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl print:static print:max-h-none print:w-full print:max-w-full print:overflow-visible print:rounded-none print:shadow-none"
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl print:static print:max-h-none print:w-full print:max-w-full print:overflow-visible print:rounded-none print:shadow-none"
       >
         {/* Top Action Bar (Hidden when printing) */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 print:hidden">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3.5 sm:px-6 sm:py-4 print:hidden">
           <h2 className="text-base font-bold text-slate-900">
             Faktur Pembelian
           </h2>
@@ -67,7 +67,7 @@ export function InvoiceModal({
         </div>
 
         {/* Printable Invoice Content */}
-        <div className="space-y-6 p-6 sm:p-8 print:p-4">
+        <div className="space-y-5 p-4 sm:space-y-6 sm:p-8 print:p-4">
           {/* Header */}
           <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-start">
             <div className="flex items-start gap-3">
@@ -134,8 +134,8 @@ export function InvoiceModal({
           </div>
 
           {/* Items Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-sm">
+          <div className="-mx-1 overflow-x-auto px-1">
+            <table className="w-full min-w-[440px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
                   <th className="py-2.5 pr-3 font-semibold">Produk</th>

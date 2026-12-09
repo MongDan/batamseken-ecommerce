@@ -158,13 +158,13 @@ export function PaymentGatewayModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-3 backdrop-blur-[2px] sm:p-4"
       role="dialog"
       aria-modal="true"
     >
       <div className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white shadow-2xl">
         {/* Gateway Top Header */}
-        <div className="bg-gradient-to-r from-emerald-800 to-emerald-700 px-6 py-4 text-white">
+        <div className="bg-gradient-to-r from-emerald-800 to-emerald-700 px-4 py-4 text-white sm:px-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
@@ -191,12 +191,12 @@ export function PaymentGatewayModal({
             </button>
           </div>
 
-          <div className="mt-4 flex items-end justify-between border-t border-white/15 pt-3">
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-2 border-t border-white/15 pt-3">
             <div>
               <p className="text-[11px] uppercase tracking-wider text-emerald-100">
                 Total Tagihan
               </p>
-              <p className="text-2xl font-extrabold">
+              <p className="text-xl font-extrabold sm:text-2xl">
                 {formatRupiah(order.total_amount)}
               </p>
             </div>
@@ -212,7 +212,7 @@ export function PaymentGatewayModal({
         </div>
 
         {/* Payment Method Body */}
-        <div className="space-y-5 p-6">
+        <div className="space-y-5 p-4 sm:p-6">
           {order.payment_method === 'QRIS' ? (
             <div className="space-y-3 text-center">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">
@@ -254,8 +254,8 @@ export function PaymentGatewayModal({
                 <p className="text-xs font-medium text-slate-500">
                   Nomor Virtual Account ({bankName})
                 </p>
-                <div className="mt-1.5 flex items-center justify-between gap-2">
-                  <span className="font-mono text-lg font-extrabold tracking-wide text-slate-900">
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <span className="break-all font-mono text-base font-extrabold tracking-wide text-slate-900 sm:text-lg">
                     {virtualAccount}
                   </span>
                   <button

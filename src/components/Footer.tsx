@@ -76,7 +76,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-slate-100 pt-6 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
           <p>&copy; {new Date().getFullYear()} Batam Seken. Seluruh hak cipta dilindungi.</p>
           <p>Melayani Pengiriman Seluruh Wilayah Pangkalan Kerinci &amp; Sekitarnya</p>
         </div>

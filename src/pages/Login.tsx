@@ -56,7 +56,7 @@ export function Login() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-14rem)] items-center justify-center px-4 py-12">
+    <div className="flex min-h-[calc(100vh-14rem)] items-center justify-center px-4 py-8 sm:py-12">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-sm">

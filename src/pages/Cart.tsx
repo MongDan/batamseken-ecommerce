@@ -123,10 +123,10 @@ export function Cart() {
                   key={item.id}
                   className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div className="flex items-start gap-4">
+                  <div className="flex items-start gap-3 sm:gap-4">
                     <Link
                       to={product ? `/produk/${product.id}` : '/'}
-                      className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-100"
+                      className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-100 sm:w-24"
                     >
                       {variant?.image_url ? (
                         <img
@@ -234,7 +234,7 @@ export function Cart() {
 
           {/* Right: Sticky Summary */}
           <div className="lg:col-span-4">
-            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
               <h2 className="text-lg font-extrabold text-slate-900">
                 Ringkasan Belanja
               </h2>
