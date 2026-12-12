@@ -17,8 +17,8 @@ import type { Profile } from '../types/database';
 
 // Mode testing: total 15 detik idle (pop-up muncul di detik ke-10 dengan hitung mundur 5 detik).
 // Untuk produksi 15 menit, ubah IDLE_TIMEOUT_MS menjadi 15 * 60 * 1000 dan IDLE_WARNING_MS menjadi 60 * 1000.
-const IDLE_TIMEOUT_MS = 15 * 1000;
-const IDLE_WARNING_MS = 5 * 1000;
+const IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+const IDLE_WARNING_MS = 14 * 60 * 1000;
 
 interface SignUpInput {
   email: string;
