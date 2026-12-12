@@ -10,9 +10,15 @@ import {
 import type { AuthError, Session, User } from '@supabase/supabase-js';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { IdleWarningModal } from '../components/IdleWarningModal';
 import { useIdleTimeout } from '../hooks/useIdleTimeout';
 import { supabase } from '../lib/supabase';
 import type { Profile } from '../types/database';
+
+// Mode testing: total 15 detik idle (pop-up muncul di detik ke-10 dengan hitung mundur 5 detik).
+// Untuk produksi 15 menit, ubah IDLE_TIMEOUT_MS menjadi 15 * 60 * 1000 dan IDLE_WARNING_MS menjadi 60 * 1000.
+const IDLE_TIMEOUT_MS = 15 * 1000;
+const IDLE_WARNING_MS = 5 * 1000;
 
 interface SignUpInput {
   email: string;
@@ -88,6 +94,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [profileLoading, setProfileLoading] = useState(false);
+  const [showIdleWarning, setShowIdleWarning] = useState(false);
+  const [idleRemainingSeconds, setIdleRemainingSeconds] = useState(
+    Math.ceil(IDLE_WARNING_MS / 1000)
+  );
+  const [idleLoggingOut, setIdleLoggingOut] = useState(false);
 
   const userRef = useRef<User | null>(null);
   const lastFetchedUserIdRef = useRef<string | null>(null);
@@ -303,6 +314,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     lastFetchedUserIdRef.current = null;
+    setShowIdleWarning(false);
     try {
       await supabase.auth.signOut();
     } finally {
@@ -313,24 +325,72 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const handleIdleTimeout = useCallback(async () => {
-    if (idleSigningOutRef.current) return;
-    idleSigningOutRef.current = true;
-    try {
-      await signOut();
-      toast.warning(
-        'Sesi berakhir otomatis karena tidak ada aktivitas selama 15 menit.'
-      );
-      navigate('/login', { replace: true });
-    } finally {
-      idleSigningOutRef.current = false;
+  const performAutoLogout = useCallback(
+    async (reasonMessage: string) => {
+      if (idleSigningOutRef.current) return;
+      idleSigningOutRef.current = true;
+      setIdleLoggingOut(true);
+      try {
+        await signOut();
+        toast.warning(reasonMessage);
+        navigate('/login', { replace: true });
+      } finally {
+        setIdleLoggingOut(false);
+        idleSigningOutRef.current = false;
+      }
+    },
+    [signOut, navigate]
+  );
+
+  const handleIdleWarning = useCallback(() => {
+    setIdleRemainingSeconds(Math.ceil(IDLE_WARNING_MS / 1000));
+    setShowIdleWarning(true);
+  }, []);
+
+  const handleIdleTimeout = useCallback(() => {
+    return performAutoLogout(
+      'Sesi berakhir otomatis karena tidak ada aktivitas.'
+    );
+  }, [performAutoLogout]);
+
+  const isAuthenticated = Boolean(user ?? session?.user);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setShowIdleWarning(false);
     }
-  }, [signOut, navigate]);
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (!showIdleWarning || !isAuthenticated) {
+      return;
+    }
+
+    const deadline = Date.now() + IDLE_WARNING_MS;
+
+    const intervalId = window.setInterval(() => {
+      const remainingMs = deadline - Date.now();
+      if (remainingMs <= 0) {
+        window.clearInterval(intervalId);
+        setIdleRemainingSeconds(0);
+        void handleIdleTimeout();
+        return;
+      }
+      setIdleRemainingSeconds(Math.ceil(remainingMs / 1000));
+    }, 250);
+
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, [showIdleWarning, isAuthenticated, handleIdleTimeout]);
 
   useIdleTimeout({
-    enabled: Boolean(user ?? session?.user),
-    timeoutMs: 15 * 60 * 1000,
+    enabled: isAuthenticated,
+    paused: showIdleWarning,
+    timeoutMs: IDLE_TIMEOUT_MS,
+    warningMs: IDLE_WARNING_MS,
     throttleMs: 1000,
+    onWarning: handleIdleWarning,
     onTimeout: handleIdleTimeout,
   });
 
@@ -361,6 +421,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
+      <IdleWarningModal
+        isOpen={showIdleWarning && isAuthenticated}
+        remainingSeconds={idleRemainingSeconds}
+        loading={idleLoggingOut}
+        onStayLoggedIn={() => setShowIdleWarning(false)}
+        onLogoutNow={() => void performAutoLogout('Anda telah keluar dari akun.')}
+      />
     </AuthContext.Provider>
   );
 }
