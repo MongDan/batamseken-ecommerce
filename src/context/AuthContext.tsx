@@ -8,6 +8,9 @@ import {
   type ReactNode,
 } from 'react';
 import type { AuthError, Session, User } from '@supabase/supabase-js';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+import { useIdleTimeout } from '../hooks/useIdleTimeout';
 import { supabase } from '../lib/supabase';
 import type { Profile } from '../types/database';
 
@@ -79,6 +82,7 @@ function normalizeProfileRow(
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -88,6 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const userRef = useRef<User | null>(null);
   const lastFetchedUserIdRef = useRef<string | null>(null);
   const signingInRef = useRef(false);
+  const idleSigningOutRef = useRef(false);
 
   userRef.current = user;
 
@@ -298,12 +303,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     lastFetchedUserIdRef.current = null;
-    await supabase.auth.signOut();
-    setSession(null);
-    setUser(null);
-    setProfile(null);
-    setProfileLoading(false);
+    try {
+      await supabase.auth.signOut();
+    } finally {
+      setSession(null);
+      setUser(null);
+      setProfile(null);
+      setProfileLoading(false);
+    }
   }, []);
+
+  const handleIdleTimeout = useCallback(async () => {
+    if (idleSigningOutRef.current) return;
+    idleSigningOutRef.current = true;
+    try {
+      await signOut();
+      toast.warning(
+        'Sesi berakhir otomatis karena tidak ada aktivitas selama 15 menit.'
+      );
+      navigate('/login', { replace: true });
+    } finally {
+      idleSigningOutRef.current = false;
+    }
+  }, [signOut, navigate]);
+
+  useIdleTimeout({
+    enabled: Boolean(user ?? session?.user),
+    timeoutMs: 15 * 60 * 1000,
+    throttleMs: 1000,
+    onTimeout: handleIdleTimeout,
+  });
 
   const refreshProfile = useCallback(async () => {
     const currentUser = userRef.current;
