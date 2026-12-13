@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-const DEFAULT_IDLE_TIMEOUT_MS = 15 * 60 * 1000;
-const DEFAULT_WARNING_MS = 14 * 60 * 1000;
+export const DEFAULT_IDLE_TIMEOUT_MS = 15 * 60 * 1000; // 15 menit (900.000 ms)
+export const DEFAULT_WARNING_MS = 60 * 1000; // 1 menit sebelum logout (pop-up muncul di menit ke-14)
 const DEFAULT_THROTTLE_MS = 1000;
 
 const ACTIVITY_EVENTS: ReadonlyArray<keyof WindowEventMap> = [
