@@ -705,7 +705,7 @@ export function AdminDashboard() {
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 ring-1 ring-amber-200">
             <LayoutDashboard className="h-3.5 w-3.5" />
-            Panel Admin Batam Seken
+            Panel Admin FurniNest
           </span>
           <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
             Dashboard Admin
@@ -1299,7 +1299,7 @@ export function AdminDashboard() {
                             {REVENUE_STATUSES.includes(order.status) ? (
                               <span className="inline-flex items-center gap-1 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">
                                 <ShieldCheck className="h-3.5 w-3.5" />
-                                Lunas (Batam Seken Pay)
+                                Lunas (FurniNest Pay)
                               </span>
                             ) : (
                               <span className="text-xs text-slate-400">
@@ -1398,7 +1398,7 @@ export function AdminDashboard() {
                         store_name: e.target.value,
                       }))
                     }
-                    placeholder="Batam Seken Furniture"
+                    placeholder="FurniNest Furniture"
                     className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:bg-white focus:outline-none"
                   />
                 </div>

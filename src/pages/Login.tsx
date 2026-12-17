@@ -49,7 +49,7 @@ export function Login() {
       return;
     }
 
-    toast.success('Berhasil masuk ke Batam Seken!');
+    toast.success('Berhasil masuk ke FurniNest!');
     const destination =
       signedInProfile?.role === 'admin' ? '/admin' : redirectTo;
     navigate(destination, { replace: true });

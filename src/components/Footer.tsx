@@ -13,7 +13,7 @@ export function Footer() {
                 <Armchair className="h-5 w-5" />
               </div>
               <span className="text-lg font-extrabold tracking-tight text-slate-900">
-                Batam<span className="text-emerald-700">Seken</span>
+                Furni<span className="text-emerald-700">Nest</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-500">
@@ -26,7 +26,7 @@ export function Footer() {
           {/* Keunggulan & Layanan */}
           <div className="space-y-3">
             <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900">
-              Layanan Batam Seken
+              Layanan FurniNest
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-500">
               <li className="flex items-center gap-2">
@@ -77,7 +77,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-slate-100 pt-6 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
-          <p>&copy; {new Date().getFullYear()} Batam Seken. Seluruh hak cipta dilindungi.</p>
+          <p>&copy; {new Date().getFullYear()} FurniNest. Seluruh hak cipta dilindungi.</p>
           <p>Melayani Pengiriman Seluruh Wilayah Pangkalan Kerinci &amp; Sekitarnya</p>
         </div>
       </div>

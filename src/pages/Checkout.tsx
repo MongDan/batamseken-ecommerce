@@ -21,10 +21,10 @@ import type { CartItem, PaymentMethod } from '../types/database';
 
 const SHIPPING_OPTIONS = [
   {
-    value: 'Kurir Toko Batam Seken (Gratis Ongkir Area Pangkalan Kerinci)',
-    label: 'Kurir Toko Batam Seken (Gratis Ongkir Area Pangkalan Kerinci)',
+    value: 'Kurir Toko FurniNest (Gratis Ongkir Area Pangkalan Kerinci)',
+    label: 'Kurir Toko FurniNest (Gratis Ongkir Area Pangkalan Kerinci)',
     description:
-      'Diantar langsung oleh armada Batam Seken ke wilayah Pangkalan Kerinci dan sekitarnya.',
+      'Diantar langsung oleh armada FurniNest ke wilayah Pangkalan Kerinci dan sekitarnya.',
     icon: Truck,
   },
   {
@@ -142,7 +142,7 @@ export function Checkout() {
 
       const invoiceNo = generateInvoiceNo();
       const finalAddress = isPickup
-        ? shippingAddress.trim() || 'Ambil Sendiri di Toko Batam Seken'
+        ? shippingAddress.trim() || 'Ambil Sendiri di Toko FurniNest'
         : shippingAddress.trim();
 
       const { data: createdOrder, error: orderError } = await supabase
@@ -173,7 +173,7 @@ export function Checkout() {
           order_id: createdOrder.id,
           variant_id: item.variant_id,
           product_name_snapshot:
-            item.product_variants?.products?.name ?? 'Furniture Batam Seken',
+            item.product_variants?.products?.name ?? 'Furniture FurniNest',
           variant_snapshot: buildVariantSnapshot(item),
           price: unitPrice,
           qty: item.qty,
@@ -363,7 +363,7 @@ export function Checkout() {
                 onChange={(e) => setShippingAddress(e.target.value)}
                 placeholder={
                   isPickup
-                    ? 'Opsional (Anda memilih ambil sendiri di toko Batam Seken)'
+                    ? 'Opsional (Anda memilih ambil sendiri di toko FurniNest)'
                     : 'Contoh: Jl. Akasia No. 12, Pangkalan Kerinci, Kab. Pelalawan, Riau'
                 }
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700/15"
@@ -461,7 +461,7 @@ export function Checkout() {
                     Transfer Bank (Virtual Account)
                   </p>
                   <p className="mt-0.5 text-xs text-slate-500">
-                    Virtual Account otomatis via Batam Seken Pay
+                    Virtual Account otomatis via FurniNest Pay
                   </p>
                 </div>
               </button>
@@ -485,7 +485,7 @@ export function Checkout() {
                 <div>
                   <p className="text-sm font-bold text-slate-900">QRIS</p>
                   <p className="mt-0.5 text-xs text-slate-500">
-                    Scan QRIS instan via Batam Seken Pay
+                    Scan QRIS instan via FurniNest Pay
                   </p>
                 </div>
               </button>

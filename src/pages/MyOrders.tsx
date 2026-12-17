@@ -505,7 +505,7 @@ export function MyOrders() {
                     {order.payment_proof_url === 'SIMULATED_GATEWAY_PAID' && (
                       <span className="hidden items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 sm:inline-flex">
                         <ShieldCheck className="h-3 w-3" />
-                        Batam Seken Pay
+                        FurniNest Pay
                       </span>
                     )}
                     <span

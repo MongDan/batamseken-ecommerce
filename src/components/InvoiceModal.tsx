@@ -24,7 +24,7 @@ export function InvoiceModal({
 }: InvoiceModalProps) {
   if (!order) return null;
 
-  const storeName = storeSettings?.store_name || 'Batam Seken Furniture';
+  const storeName = storeSettings?.store_name || 'FurniNest Furniture';
   const storeAddress =
     storeSettings?.store_address ||
     'Jl. Akasia, Pangkalan Kerinci Bar., Kec. Pangkalan Kerinci, Kabupaten Pelalawan, Riau 28654';
@@ -190,7 +190,7 @@ export function InvoiceModal({
 
           <p className="border-t border-slate-100 pt-4 text-center text-xs text-slate-400">
             Terima kasih telah berbelanja furniture baru &amp; berkualitas di
-            Batam Seken.
+            FurniNest.
           </p>
         </div>
       </div>

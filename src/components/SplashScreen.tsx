@@ -33,7 +33,7 @@ export function SplashScreen() {
     <div
       onClick={handleDismiss}
       role="status"
-      aria-label="Memuat Batam Seken"
+      aria-label="Memuat FurniNest"
       className={`fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-800 px-6 text-white transition-all duration-500 ease-in-out print:hidden ${
         exiting
           ? 'pointer-events-none scale-[1.03] opacity-0'
@@ -57,7 +57,7 @@ export function SplashScreen() {
 
         {/* Brand Wordmark */}
         <h1 className="animate-splash-title text-4xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl md:text-6xl">
-          Batam <span className="text-amber-300">Seken</span>
+          Furni<span className="text-amber-300">Nest</span>
         </h1>
 
         {/* Subtitle */}

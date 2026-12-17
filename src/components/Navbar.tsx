@@ -85,7 +85,7 @@ export function Navbar() {
             </div>
             <div className="min-w-0 leading-tight">
               <span className="block truncate text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
-                Batam<span className="text-emerald-700">Seken</span>
+                Furni<span className="text-emerald-700">Nest</span>
               </span>
               <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
                 Furniture Baru &amp; Berkualitas

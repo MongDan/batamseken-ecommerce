@@ -55,7 +55,7 @@ function SimulatedQrSvg() {
     <svg
       viewBox="0 0 130 130"
       className="h-44 w-44 rounded-xl border border-slate-200 bg-white p-2.5"
-      aria-label="QRIS Simulasi Batam Seken Pay"
+      aria-label="QRIS Simulasi FurniNest Pay"
     >
       <rect width="130" height="130" fill="#ffffff" />
       {/* Top-left finder */}
@@ -114,7 +114,7 @@ export function PaymentGatewayModal({
   if (!order) return null;
 
   const bankName = storeSettings?.bank_name || 'Bank Mandiri';
-  const accountHolder = storeSettings?.bank_account_holder || 'Batam Seken';
+  const accountHolder = storeSettings?.bank_account_holder || 'FurniNest';
 
   const handleCopyVa = async () => {
     try {
@@ -172,7 +172,7 @@ export function PaymentGatewayModal({
               </div>
               <div>
                 <p className="text-sm font-extrabold tracking-tight">
-                  Batam Seken Pay
+                  FurniNest Pay
                 </p>
                 <p className="text-[11px] text-emerald-100">
                   Pembayaran Otomatis &amp; Instan
@@ -224,7 +224,7 @@ export function PaymentGatewayModal({
                 {storeSettings?.qris_image_url ? (
                   <img
                     src={storeSettings.qris_image_url}
-                    alt="QRIS Batam Seken Pay"
+                    alt="QRIS FurniNest Pay"
                     className="h-48 w-48 rounded-xl border border-slate-200 bg-white object-contain p-2 shadow-sm"
                   />
                 ) : (

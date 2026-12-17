@@ -458,7 +458,7 @@ export function ProductDetail() {
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
-                <span>Produk Baru &amp; Bergaransi Resmi Batam Seken</span>
+                <span>Produk Baru &amp; Bergaransi Resmi FurniNest</span>
               </div>
             </div>
           </div>
